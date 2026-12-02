@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerFlow 1C — Bank Statement Parser & Dashboard</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+<header class="header">
+  <div class="container header__inner">
+    <div>
+      <h1 class="header__title">LedgerFlow 1C</h1>
+      <p class="header__subtitle">Client-side 1CClientBankExchange statement parser & analytics</p>
+    </div>
+    <div class="header__actions">
+      <button type="button" id="load-sample-btn" class="btn btn--secondary">Load Sample File</button>
+      <button type="button" id="export-csv-btn" class="btn btn--secondary" disabled>Export CSV</button>
+      <button type="button" id="clear-btn" class="btn btn--danger" disabled>Clear Data</button>
+    </div>
+  </div>
+</header>
+
+<main class="container main">
+  <!-- Upload Area -->
+  <section id="drop-zone" class="drop-zone" tabindex="0">
+    <input type="file" id="file-input" accept=".txt" hidden />
+    <div class="drop-zone__content">
+      <p class="drop-zone__title">Drag & drop your 1C statement file (<code>.txt</code>) here</p>
+      <p class="drop-zone__hint">Supports UTF-8 and Windows-1251 • Processed 100% locally in your browser</p>
+      <button type="button" id="browse-btn" class="btn btn--primary">Select File</button>
+    </div>
+  </section>
+
+  <!-- Validation & Anomaly Alert -->
+  <div id="validation-banner" class="banner hidden" role="status"></div>
+
+  <!-- KPI Summary Cards -->
+  <section class="summary-grid" aria-label="Financial Summary">
+    <article class="card">
+      <span class="card__label">Total Inflow</span>
+      <strong id="total-inflow" class="card__value card__value--income">0.00 ₽</strong>
+    </article>
+    <article class="card">
+      <span class="card__label">Total Outflow</span>
+      <strong id="total-outflow" class="card__value card__value--expense">0.00 ₽</strong>
+    </article>
+    <article class="card">
+      <span class="card__label">Net Cash Flow</span>
+      <strong id="net-balance" class="card__value">0.00 ₽</strong>
+    </article>
+    <article class="card">
+      <span class="card__label">Transactions</span>
+      <strong id="tx-count" class="card__value">0</strong>
+    </article>
+  </section>
+
+  <!-- Filters & Search -->
+  <section class="controls">
+    <input
+      type="search"
+      id="search-input"
+      class="input"
+      placeholder="Search by counterparty, INN, doc # or payment purpose..."
+    />
+    <select id="type-filter" class="select" aria-label="Filter by operation type">
+      <option value="all">All Operations</option>
+      <option value="income">Income (+)</option>
+      <option value="expense">Expense (-)</option>
+      <option value="duplicates">Duplicates Only</option>
+    </select>
+    <select id="sort-select" class="select" aria-label="Sort transactions">
+      <option value="date-desc">Date: Newest First</option>
+      <option value="date-asc">Date: Oldest First</option>
+      <option value="amount-desc">Amount: High to Low</option>
+      <option value="amount-asc">Amount: Low to High</option>
+    </select>
+  </section>
+
+  <!-- Transactions Table -->
+  <section class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Doc #</th>
+          <th>Type</th>
+          <th>Counterparty / INN</th>
+          <th>Payment Purpose</th>
+          <th class="text-right">Amount</th>
+        </tr>
+      </thead>
+      <tbody id="transactions-tbody"></tbody>
+    </table>
+    <div id="empty-state" class="empty-state">
+      No transactions loaded yet. Upload a <code>1CClientBankExchange</code> file or click <strong>Load Sample File</strong>.
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
